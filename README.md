@@ -52,4 +52,4 @@ The first example has $r=2$, equal endpoint masses, strict positivity of $F$, an
 
 The manuscript distinguishes the theorem, the exact examples, and the relation to earlier results of Mu, Pomatto, Strack and Tamuz, Farooq, Fritz, Haapasalo and Tomamichel, and Handelman. Broader priority has not been established.
 
-The theorem uses finite exact probability tables. Numerical tests are not used as a substitute for the proof. This repository is linked from the broader [mathematical notes collection](https://github.com/puzi12138/math-notes-e-and-grid-snakes).
+The theorem uses finite exact probability tables. More topics and results are listed in the [mathematics research catalog](https://github.com/puzi12138/math-research).

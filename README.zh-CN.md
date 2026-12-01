@@ -52,4 +52,4 @@ $$
 
 稿件区分了主定理、精确例子，以及与 Mu、Pomatto、Strack、Tamuz，Farooq、Fritz、Haapasalo、Tomamichel 和 Handelman 既有结果的关系。更广泛的优先权尚未确认。
 
-定理适用于有限精确概率表。数值实验没有替代证明。本仓库由更大的[数学笔记总仓](https://github.com/puzi12138/math-notes-e-and-grid-snakes)收录。
+定理适用于有限精确概率表。更多课题与成果见[数学研究目录](https://github.com/puzi12138/math-research/blob/main/README.zh-CN.md)。
