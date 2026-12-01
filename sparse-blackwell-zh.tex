@@ -1,0 +1,327 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\coef}[2]{[x^{#1}]#2}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}_0}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newenvironment{proof}{\par\noindent\textbf{证明.}\ }{\hfill$\square$\par}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+
+\title{稀疏等比网格上重复二状态实验的 Blackwell 支配}
+\author{}
+\date{}
+\hypersetup{pdftitle={稀疏等比网格上重复二状态实验的 Blackwell 支配}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+考虑两个有限二状态实验。其似然比落在同一等比网格上，共有正的最小值和有限的最大值，内部允许缺失不同格点。本文给出仅用单次概率表就能检验的充要条件。它由一个实多项式在正半轴上的严格正性，以及由网格两端的可达差值决定的两项有限检验组成。判据同时刻画某个样本量的支配和所有充分大样本量的支配。证明将端点附近的系数估计与内部阈值的统一指数估计结合起来。
+\end{abstract}
+
+\section{设定与判据}
+
+将同一实验中似然比相等的信号合并。设网格为 $r^{j-\ell}$，其中 $r>1$，$j=0,\ldots,d$。在状态 $0$ 下，两实验的概率生成多项式分别为
+\[
+ P(x)=\sum_{j=0}^d p_j x^j,
+ \qquad Q(x)=\sum_{j=0}^d q_j x^j.
+\]
+这里 $p_0,p_d,q_0,q_d>0$，并且
+\[
+ P(1)=Q(1)=1,\qquad P(r)=Q(r)=r^\ell.
+\]
+状态 $1$ 的概率分别是 $r^{j-\ell}p_j$ 和 $r^{j-\ell}q_j$。符号 $P^{\otimes n}\succeq_B Q^{\otimes n}$ 表示可以通过与状态无关的随机变换，将 $P$ 的 $n$ 个独立观测变为 $Q$ 的 $n$ 个独立观测。若 $P=Q$，两个实验在所有样本量下均 Blackwell 等价。$d\le 1$ 时，归一化条件已迫使 $P=Q$。以下设 $P\ne Q$，于是 $d\ge 2$。
+
+令
+\[
+ D(x)=(x-1)(x-r),\qquad f(x)=\frac{P(x)-Q(x)}{D(x)}
+       =\sum_{j=0}^{d-2} f_jx^j,
+ \qquad S=\supp P\cup\supp Q.
+\]
+记 $\langle G\rangle$ 为由 $G$ 中的整数经过有限次相加得到的集合，允许空和 $0$。从两个端点定义
+\[
+ \Gamma_L=\langle s:s\in S,\ s>0\rangle,
+ \qquad
+ \Gamma_R=\langle d-s:s\in S,\ s<d\rangle .
+\]
+
+\begin{theorem}\label{thm:main}
+以下三个命题等价。
+\begin{enumerate}
+ \item 存在 $n\ge 1$，使 $P^{\otimes n}\succeq_B Q^{\otimes n}$。
+ \item 存在 $n_0\ge1$，使所有 $n\ge n_0$ 都有 $P^{\otimes n}\succeq_B Q^{\otimes n}$。
+ \item $f(x)>0$ 对所有 $x>0$ 成立，并且对每个 $f_j<0$ 的指标 $j$，同时满足
+ \begin{align*}
+ &\exists\, i<j:\ f_i>0,\quad j-i\in\Gamma_L,\\
+ &\exists\, h>j:\ f_h>0,\quad h-j\in\Gamma_R.
+ \end{align*}
+\end{enumerate}
+\end{theorem}
+
+判据不需要枚举样本量。正半轴检验等价于 $f(1)>0$ 且 $f$ 在 $(0,\infty)$ 上无实根。对有理或实代数输入，可以使用 Sturm 根计数。两项端点检验只会用到 $0,\ldots,d-2$ 内的差值。对每个生成集 $G$，从 $b_0=1$ 开始，依次计算 $b_t=\bigvee_{s\in G,\ s\le t} b_{t-s}$。这些布尔值给出所有所需的半群成员关系。对一般实数概率表，定理给出关于精确表值的条件。
+
+\section{固定样本量的凸序与系数判据}
+
+在二状态实验中，似然比本身是充分统计量。一个 Blackwell 随机变换使输出似然比成为输入似然比在状态 $0$ 下的条件期望，因此输出似然比在凸序上较小。反过来，若状态 $0$ 下输入、输出似然比 $X,Y$ 的分布满足 $X\succeq_{\mathrm{cx}}Y$，则有限凸序耦合给出 $\E[X\mid Y]=Y$。状态 $0$ 下使用该耦合的条件分布 $Y\mid X$ 作为转移核。状态 $1$ 下，输出值 $y$ 的概率正好是 $\E[X\mathbf{1}_{\{Y=y\}}]=y\Pp(Y=y)$，故得到要求的状态 $1$ 分布。
+
+有限凸序耦合可以直接由线性规划验证。设输入与输出的支撑为 $(x_i),(y_j)$，状态 $0$ 下的质量为 $(u_i),(v_j)$。非负耦合矩阵的等式约束为行和 $u_i$、列和 $v_j$、列的一阶矩 $y_jv_j$。Farkas 引理需要验证，对一切满足 $\alpha_i+\beta_j+\gamma_jx_i\ge0$ 的对偶系数，约束右端向量的内积非负。取凸函数 $g(x)=\max_j(-\beta_j-\gamma_jx)$，该内积至少为
+\[
+ \sum_i u_i g(x_i)+\sum_j v_j(\beta_j+\gamma_jy_j)
+ \ \ge\ \sum_j v_j\bigl(g(y_j)+\beta_j+\gamma_jy_j\bigr)\ \ge\ 0.
+\]
+
+记 $J$ 为 $n$ 次观测的指标之和，在状态 $0$ 下的生成多项式为 $E^n$，其中 $E=P$ 或 $Q$。此时似然比为 $L=r^{J-n\ell}$，均值为一。检验凸序只需比较所有折点函数 $\pos{u-L}$ 的期望。各期望关于 $u$ 在相邻网格点间线性，而两端阈值给出相等值。于是只需取 $u=r^{m-n\ell}$，$m=1,\ldots,nd-1$。将折点函数除以 $u$，其期望成为
+\[
+ U_E(m)=\E_{E,0}\bigl[\pos{1-r^{J-m}}\bigr].
+\]
+令 $F_n=(P^n-Q^n)/D$。展开 $1/D$ 在零点的幂级数得到
+\[
+ w_h=\coef{h}{\frac{1}{D}}=\frac{1-r^{-(h+1)}}{r-1}\qquad(h\ge0).
+\]
+因此
+\begin{equation}\label{eq:fixed}
+ \coef{m-1}{F_n}
+   =\frac{1}{r-1}\sum_{j=0}^{m-1}(1-r^{j-m})\coef{j}{(P^n-Q^n)}
+   =\frac{U_P(m)-U_Q(m)}{r-1}.
+\end{equation}
+由于 $\deg F_n\le nd-2$，这给出固定 $n$ 下的精确等价式
+\[
+ P^{\otimes n}\succeq_B Q^{\otimes n}
+ \quad\Longleftrightarrow\quad F_n\text{ 的所有系数非负}.
+\]
+
+\section{必要性与端点附近的充分性}
+
+由差幂公式，令
+\[
+ S_n=\sum_{i=0}^{n-1}P^iQ^{n-1-i},\qquad F_n=fS_n.
+\]
+由于 $P\ne Q$，$F_n$ 非零。若某个 $n$ 的 $F_n$ 所有系数非负，则其在正半轴上严格为正。$S_n(x)>0$ 对 $x>0$ 成立，故 $f(x)>0$。
+
+又有 $\supp S_n\subseteq\Gamma_L$ 以及 $\coef{0}{S_n}>0$。若 $f_j<0$，且不存在 $f_i>0$、$j-i\in\Gamma_L$，则 $\coef{j}{F_n}\le f_j\coef{0}{S_n}<0$，对每个 $n$ 都成立。对于右端，将多项式反转，记
+\[
+ P^*(x)=x^d P(1/x),\qquad Q^*(x)=x^d Q(1/x),\qquad
+ f^*(x)=x^{d-2}f(1/x).
+\]
+反转后的 $F_n^*(x)=x^{nd-2}F_n(1/x)$ 具有相同的乘积形式 $f^*S_n(P^*,Q^*)$。将左端的论证用于这些多项式即可得到右端检验。
+
+\begin{lemma}\label{lem:end}
+在定理\ref{thm:main}的第三项条件下，存在 $\varepsilon>0$ 与 $N$，使每个 $n\ge N$ 的 $F_n$ 在 $0\le k\le\varepsilon n$ 和 $0\le nd-2-k\le\varepsilon n$ 中的各系数非负。
+\end{lemma}
+
+\begin{proof}
+先考虑左端。由端点检验，$f_0\ge0$，所以 $p_0\ge q_0$。若 $p_0>q_0$，选 $t\in(0,1)$ 使 $Q(t)<p_0$，再选 $\varepsilon>0$ 使 $t^{-\varepsilon}Q(t)<p_0$。由于 $w_h$ 正且随 $h$ 递增，
+\begin{align*}
+ \coef{k}{F_n}
+ &\ge w_k\left(p_0^n-\sum_{h=0}^k\coef{h}{Q^n}\right) \\
+ &\ge w_k\bigl(p_0^n-t^{-k}Q(t)^n\bigr)>0
+       \qquad(0\le k\le\varepsilon n).
+\end{align*}
+
+现在设 $p_0=q_0=c>0$。写 $P=c+A$、$Q=c+B$，并令
+\[
+ H_j(A,B)=\sum_{i=0}^j A^iB^{j-i},\qquad
+ S_n=\sum_{j=0}^{n-1}\binom{n}{j+1}c^{n-1-j}H_j(A,B).
+\]
+最后一个恒等式可以从二项展开逐项得到。对 $A^uB^v$，相应二项式系数之和为 $\sum_i\binom{i}{u}\binom{n-1-i}{v}=\binom{n}{u+v+1}$。
+
+记 $b=\min(S\setminus\{0\})$，$C_h=\coef{h}{S_n}$。对任意生成元 $s\in S\setminus\{0\}$，令 $a_s=\max(p_s,q_s)>0$。$H_{j+1}$ 逐系数不小于 $A H_j$，也逐系数不小于 $B H_j$，故
+\[
+ \coef{h+s}{H_{j+1}}\ge a_s\coef{h}{H_j}.
+\]
+对 $\coef{h}{H_j}$ 有贡献的 $j$ 满足 $j\le h/b$。当 $h/b\le n-2$ 时，用相邻两项的权重比可得
+\begin{equation}\label{eq:insert}
+ C_{h+s}\ \ge\ \frac{a_s}{c}\,\frac{n-1-h/b}{2+h/b}\,C_h.
+\end{equation}
+对任意给定的 $M\ge1$，先取足够小的 $\varepsilon>0$，再取足够大的 $N$，即可使上式右侧的乘数对 $0\le h\le\varepsilon n$、$n\ge N$ 和所有 $s$ 同时至少为 $M$。
+
+对每个 $f_j<0$，按左端检验固定一个 $f_i>0$ 及 $j-i\in\Gamma_L$ 的加法表示。若 $k\ge j$，沿该表示从 $h=k-j$ 插入生成元，直至 $k-i\le k$。由于其中至少有一步，式\eqref{eq:insert}给出 $C_{k-i}\ge M C_{k-j}$。若 $k<j$，该负项对 $\coef{k}{F_n}$ 无贡献。取 $M$ 足够大，使
+\[
+ M\,\min_{i:f_i>0} f_i\ \,\ge\,\ \sum_{j:f_j<0}|f_j|.
+\]
+则即使多个负项对应同一个正项，该正项也足以抵消这些负项。没有负项时，$fS_n$ 本身逐系数非负。这就证明了左端结论。
+
+右端使用 $P^*,Q^*,f^*$。其反转分母为 $D^*(x)=(1-x)(1-rx)$，$1/D^*$ 的系数为 $1+r+\cdots+r^h$，同样正且递增。严格端点质量的估计因此适用。端点质量相等时，式\eqref{eq:insert}只依赖两个反转后的多项式。取两端的共同 $\varepsilon$ 与 $N$ 即得结论。
+\end{proof}
+
+\section{内部阈值的统一比较}
+
+令 $R=\log r$，$\Lambda_E(t)=\log E(e^t)$。记状态 $\theta$ 下单次指标的均值为 $\mu_{E,\theta}$。有
+\[
+ \mu_{E,0}=\Lambda_E'(0),\quad \mu_{E,1}=\Lambda_E'(R),\qquad
+ \Lambda_E(0)=0,\quad \Lambda_E(R)=R\ell.
+\]
+因为端点各有正质量，$\Lambda_E$ 严格凸。$P-Q=Df$ 和 $f(x)>0$ 蕴含
+\begin{align}
+ &\Lambda_P(t)>\Lambda_Q(t) \quad (t<0\text{ 或 }t>R),\label{eq:outer}\\
+ &\Lambda_P(t)<\Lambda_Q(t) \quad (0<t<R),\label{eq:inner}\\
+ &\mu_{P,0}<\mu_{Q,0}<\mu_{Q,1}<\mu_{P,1}.\label{eq:means}
+\end{align}
+其中均值的两个跨实验比较可由 $P'(1)-Q'(1)=(1-r)f(1)$、$P'(r)-Q'(r)=(r-1)f(r)$ 直接得到。
+
+\begin{lemma}\label{lem:tail}
+设独立同分布的单次指标取值于 $[0,d]$，两端有正质量，$K(t)$ 为单次指标的对数矩生成函数。令
+\[
+ I^-(a)=\sup_{t\le0}\{ta-K(t)\},\qquad
+ I^+(a)=\sup_{t\ge0}\{ta-K(t)\}.
+\]
+当 $a=m/n$ 在 $(0,d)$ 的任一紧子区间内，存在常数 $C$，使所有充分大的 $n$ 一致满足
+\begin{align*}
+ \tfrac12 e^{-nI^-(a)-C n^{3/4}}
+ &\le \Pp(J\le m-1)\le \Pp(J\le m)\le e^{-n I^-(a)},\\
+ \tfrac12 e^{-nI^+(a)-C n^{3/4}}
+ &\le \Pp(J\ge m+1)\le \Pp(J\ge m)\le e^{-n I^+(a)}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+上界是指数 Markov 不等式。以下证左尾下界。记 $\mu=K'(0)$，$y=\min(a,\mu)$，$\delta=n^{-1/4}$，$z=y-\delta$。对充分大的 $n$，$y,z$ 均在 $(0,d)$ 中同一个紧区间内。唯一满足 $K'(t_z)=z$ 的 $t_z$ 因此有界。按指数权重 $e^{t_z j}$ 倾斜单次分布后，样本均值落在 $|J/n-z|\le\delta/2$ 的概率至少为 $1-4d^2/\sqrt n$，由 Chebyshev 不等式得出。该事件蕴含 $J\le m-1$。在此事件上，原分布相对于倾斜分布的密度至少为
+\[
+ \exp\bigl[-n\bigl(K^*(z)+|t_z|\delta/2\bigr)\bigr],
+ \qquad K^*(z)=t_z z-K(t_z).
+\]
+$K^*$ 在所用的紧区间上导数有界，而 $K^*(y)=I^-(a)$，所以指数中括号内的量至多为 $I^-(a)+C\delta$。右尾改取 $y=\max(a,\mu)$、$z=y+\delta$，此时倾斜事件蕴含 $J\ge m+1$，并且 $K^*(y)=I^+(a)$。
+\end{proof}
+
+取 $\mu_{P,0}<c_0<\mu_{Q,0}$、$\mu_{Q,1}<c_1<\mu_{P,1}$，并缩小引理\ref{lem:end}中的 $\varepsilon$，使 $\varepsilon<c_0<c_1<d-\varepsilon$。对每个 $a=m/n\in[\varepsilon,d-\varepsilon]$，用三个区间覆盖。
+
+\paragraph{左侧区间 $[\varepsilon,c_0]$。}
+在状态 $0$ 下取 $K=\Lambda_E$。若 $a<\mu_{P,0}$，$P$ 的左尾率有负的最优参数。将该参数代入 $Q$ 的左尾率，式\eqref{eq:outer}给出 $I_Q^-(a)>I_P^-(a)$。若 $a\ge\mu_{P,0}$，则 $I_P^-(a)=0$，而 $a\le c_0<\mu_{Q,0}$ 给出 $I_Q^-(a)>0$。率函数的连续性给出正的统一差值。又有
+\[
+ (1-r^{-1})\Pp_{E,0}(J\le m-1)\le U_E(m)\le\Pp_{E,0}(J\le m).
+\]
+引理\ref{lem:tail}因此给出所有充分大的 $n$ 上一致的 $U_P(m)>U_Q(m)$。
+
+\paragraph{右侧区间 $[c_1,d-\varepsilon]$。}
+记 $V_E(m)=\E_{E,1}[\pos{1-r^{m-J}}]$。由两实验在状态 $0$ 下的似然比均值相同，以及状态 $1$ 的换测度公式，
+\[
+ U_P(m)-U_Q(m)=r^{n\ell-m}\bigl(V_P(m)-V_Q(m)\bigr).
+\]
+在状态 $1$ 下，$K_E(t)=\Lambda_E(R+t)-R\ell$。式\eqref{eq:outer}给出 $K_P(t)>K_Q(t)$ 对 $t>0$ 成立。若 $a>\mu_{P,1}$，将 $P$ 的正最优参数代入 $Q$ 的右尾率，得 $I_Q^+(a)>I_P^+(a)$。若 $a\le\mu_{P,1}$，则 $I_P^+(a)=0$，而 $a\ge c_1>\mu_{Q,1}$ 保证 $I_Q^+(a)>0$。率差在该区间有正的下界。用 $(1-r^{-1})\Pp_{E,1}(J\ge m+1)\le V_E(m)\le\Pp_{E,1}(J\ge m)$ 和引理\ref{lem:tail}，得到统一的 $V_P(m)>V_Q(m)$。
+
+\paragraph{中间区间 $[c_0,c_1]$。}
+令
+\[
+ B_E(m)=1-U_E(m)=\E_{E,0}\min\{1,e^{R(J-m)}\},\qquad
+ H_E(a)=\max_{0\le t\le R}\{ta-\Lambda_E(t)\}.
+\]
+因为 $\min\{1,e^{R(J-m)}\}\le e^{t(J-m)}$ 对 $t\in[0,R]$ 成立，$B_E(m)\le e^{-nH_E(a)}$。取 $t$ 为达到 $H_E(a)$ 的参数，令 $y=\Lambda_E'(t)$，并以 $\E_{E,t}$ 记倾斜后的期望，则
+\[
+ B_E(m)=\E_{E,t}\exp\bigl(nG(J/n)\bigr),\qquad
+ G(z)=\Lambda_E(t)-tz+R\min(z-a,0).
+\]
+当 $0<t<R$ 时 $y=a$，当 $t=0$ 时 $y\ge a$，当 $t=R$ 时 $y\le a$。三种情形均有 $G(y)=-H_E(a)$。$G$ 的 Lipschitz 常数至多为 $R$。由 Chebyshev 不等式，在倾斜分布下 $|J/n-y|\le n^{-1/4}$ 的概率至少为 $1-d^2/\sqrt n$。于是
+\[
+ B_E(m)\ge (1-d^2/\sqrt n)\exp\bigl(-nH_E(a)-Rn^{3/4}\bigr).
+\]
+对每个 $a\in[c_0,c_1]$，由式\eqref{eq:means}，$P$ 的最优参数严格位于 $(0,R)$。若 $Q$ 的最优参数也在 $(0,R)$，则式\eqref{eq:inner}给出 $H_P(a)>H_Q(a)$。若 $Q$ 的最优参数是 $0$ 或 $R$，两条对数矩生成曲线在该点相等，但 $P$ 在其内部最优点的值严格更大。$H_P-H_Q$ 连续，因而在 $[c_0,c_1]$ 上有正的下界。由以上两侧指数界，所有充分大的 $n$ 都有 $B_P(m)<B_Q(m)$，即 $U_P(m)>U_Q(m)$。
+
+引理\ref{lem:end}控制靠近两端的系数。对剩余的 $k$，$m=k+1$ 满足 $m/n\in[\varepsilon,d-\varepsilon]$，由式\eqref{eq:fixed}及上述比较得到其余系数非负。故定理\ref{thm:main}的第三项蕴含第二项。第二项显然蕴含第一项，必要性已证。
+
+\section{满格、同支撑与已有结果}
+
+\paragraph{满格情形。}
+当支撑并集含有 $1$ 和 $d-1$ 时，$\Gamma_L=\Gamma_R=\N$。这覆盖两个实验均满格的情形。如果 $f(x)>0$ 对 $x>0$ 成立，$f$ 的第一个和最后一个非零系数必为正。因此两个端点检验自动成立，只需检验正半轴上的严格正性。
+
+\paragraph{同支撑的稀疏情形。}
+Handelman 的定理 B 给出固定非负多项式 $M$ 的乘积 $M^j f$ 何时最终逐系数非负。在一元情形，两个真相对面的主导层都是单点。左端对应这样的 $f$ 的非零指标 $j$，即不存在另一个非零指标 $i<j$，使 $j-i$ 可由 $M$ 的正支撑指标相加得到。右端给出相应的反向条件。要求所有这些单点系数为正，等价于每个负系数都可以分别从两端沿着允许的差值追溯到正系数。这是因为从任何负系数出发，反复追溯非零系数的指标必在有限步后停止。对于整条支撑所对应的层，定理还要求每个非零的格点同余类部分严格为正。\cite[定理 B 及第 V 节]{handelman}
+
+Handelman 第 75 页例 V.4 的印刷条件要求被乘多项式的三次项系数非负。取乘子 $1+x^2+x^5$，直接相乘得
+\[
+ (1+x^2+x^5)(1+x-x^3+x^8)=1+x+x^2+x^6+x^{10}+x^{13},
+\]
+被乘多项式的三次项系数是 $-1$，乘积却逐系数非负。定理 B 在此处允许一次项的正系数沿步长 $2$ 到达三次项。
+
+若 $P,Q$ 同支撑且正支撑指标的最大公约数为 $g$，可写 $P(x)=\widetilde P(x^g)$、$Q(x)=\widetilde Q(x^g)$。设 $\widetilde f(y)=(\widetilde P(y)-\widetilde Q(y))/[(y-1)(y-r^g)]$，则
+\[
+ f(x)=\left(\sum_{j=0}^{g-1}x^j\right)
+      \left(\sum_{j=0}^{g-1}r^{g-1-j}x^j\right)\widetilde f(x^g).
+\]
+当 $f(x)>0$ 时，$\widetilde f(y)>0$ 对 $y>0$ 成立。前两个因子的乘积在每个模 $g$ 同余类中均有正系数，因此 $f$ 的同余类部分在正半轴上也严格为正。Handelman 定理可分别对 $M=P$ 和 $M=Q$ 应用。取公共指数 $j$，使 $fP^j$、$fQ^j$ 均非负。对 $n\ge 2j$，$fS_n$ 的每项 $fP^iQ^{n-1-i}$ 都含这两个乘积中的至少一个，故逐系数非负。
+
+支撑不同时，固定乘子 $P+Q$ 的相应支撑是并集。Handelman 定理可用于 $f(P+Q)^j$，而重复比较的乘子是 $S_n$。分别要求 $fP^j$、$fQ^j$ 非负会缩小可支配的范围，见下文的例子。引理\ref{lem:end}在端点质量打平时直接估计 $S_n$，并使用任一实验可提供的生成元。
+
+\paragraph{Rényi 判据的适用边界。}
+Mu、Pomatto、Strack 与 Tamuz 的定理 1 在有界的二状态情形要求两实验对数似然比的本质最小值有别，且本质最大值也有别，并在该条件下证明严格的 Rényi 序等价于所有充分大样本量的 Blackwell 支配。本文设定中的两个极值均相等。$f(x)>0$ 对应两方向所有有限正阶的 Rényi 散度严格比较。具体而言，对状态 $0$ 下的似然比 $L$，有 $\E_{E,0}L^u=r^{-u\ell}E(r^u)$。当 $u<0$ 或 $u>1$ 时，$D(r^u)>0$，当 $0<u<1$ 时，$D(r^u)<0$。阶数 $1$ 的两项比较由 $f(1)>0$ 与 $f(r)>0$ 给出。阶数 $\infty$ 则由共同的端点决定。\cite[定理 1]{mpst}
+
+其补充材料第 I 节已给出严格 Rényi 比较却在每个样本量均无支配的例子。构造对两实验同时添加一个共同的极端似然比和相同的原子质量，然后用只看这一端附近的阈值证明比较失败。本文的判据处理两个端点共同位于正的有限等比网格上的情形，并明确列出这一类中的两项有限端点检验。文献同时已有支配发生于 $n=2$ 却失于 $n=3$ 的例子。\cite[第 3.1 节及注 4]{mpst}\cite[附录 I]{mpst-supp}
+
+Farooq、Fritz、Haapasalo 与 Tomamichel 的矩阵大样本主序结果在二状态情形要求两方向从 $1/2$ 阶直至 $\infty$ 阶（含端点）的严格散度比较。共同极值使这里的两项 $\infty$ 阶比较均为等号。以上核对限定了所引定理的适用范围，尚不足以确立更广泛的发表优先权。\cite[推论 23]{ffht}
+
+\section{精确例子}
+
+以下列表均按 $j=0,1,\ldots,d$ 顺序给出状态 $0$ 下的概率分子，且均取 $r=2$。
+
+\paragraph{严格的正半轴不等式与永久的端点障碍。}
+取 $d=7,\ell=4$ 以及
+\[
+ 36p=(24,0,2,0,6,0,1,3),\qquad
+ 36q=(24,0,0,5,0,4,0,3).
+\]
+两端的质量均相等，且 $36f=x^2(1-x+x^2)>0$ 对 $x>0$ 成立。并集缺少指标 $1$，所以 $1\notin\Gamma_L$。在 $j=3$ 处，唯一更靠左的正系数在 $i=2$，差值为 $1$。直接计算为
+\[
+ \coef{3}{F_n}=-\frac{n}{36}\left(\frac{24}{36}\right)^{n-1}<0
+ \qquad(n\ge1).
+\]
+这也给出同支撑稀疏反例。令 $T=(P+Q)/2$，对任意 $0<\lambda<1$ 取 $P_\lambda=(1-\lambda)T+\lambda P$ 和 $Q_\lambda=(1-\lambda)T+\lambda Q$。二者的支撑均为原来的并集，商多项式是 $\lambda f$，端点质量相同，且以上负系数仅多乘一个 $\lambda$。
+
+\paragraph{支配可能在下一样本量消失。}
+取 $d=6,\ell=3$ 以及
+\[
+ 44p=(8,12,0,20,0,3,1),\qquad
+ 44q=(8,4,20,0,10,1,1).
+\]
+此处 $44f=4x-4x^2+2x^3=2x((x-1)^2+1)>0$，并集从两端都提供步长 $1$。$44^2F_2$ 的系数从低到高依次为
+\[
+ (0,64,0,48,32,0,16,12,0,4,0).
+\]
+而 $\coef{6}{(44^3F_3)}=-256$。两实验在 $n=2$ 时有支配，在 $n=3$ 时失去支配，并在所有充分大的 $n$ 恢复支配。本例的最小起点恰是 $n_0=4$。写 $A=44P$、$B=44Q$ 和 $h=(x-1)^2+1$。对 $h\sum_{v=0}^4 A^v B^{4-v}$ 作整数卷积，在 $0$ 至 $8$、$9$ 至 $17$、$18$ 至 $26$ 次三段中，最小系数分别为 $40960$、$110368$、$5$，故 $n=5$ 也成立。两个成功样本量之和依然成功，因为相应的随机变换可以独立执行。由 $2$ 和 $5$ 得到所有偶数 $n\ge2$ 及所有奇数 $n\ge5$。
+
+\paragraph{并集可以提供单一支撑缺少的生成元。}
+取 $d=6,\ell=4$ 以及
+\[
+ 26P(x)=12+2x+6x^3+x^5+5x^6,\qquad
+ 26Q(x)=12+5x^2+4x^4+5x^6.
+\]
+此时 $26f=x(1-x+x^2)$，并集从两端都提供步长 $1$，所以最终有支配。然而，对每个 $j\ge0$，$\coef{2}{(fQ^j)}=-(12/26)^j/26$，因为 $Q$ 缺少步长 $1$。这表明分别应用两个固定乘子时可能无法检出最终支配。
+
+\begin{thebibliography}{9}
+\bibitem{mpst}
+Xiaosheng Mu, Luciano Pomatto, Philipp Strack, and Omer Tamuz.
+From Blackwell Dominance in Large Samples to Rényi Divergences and Back Again.
+\emph{Econometrica}, 89(1), 475--506, 2021.
+\href{https://doi.org/10.3982/ECTA17548}{期刊版本}。
+
+\bibitem{mpst-supp}
+Xiaosheng Mu, Luciano Pomatto, Philipp Strack, and Omer Tamuz.
+Supplement to From Blackwell Dominance in Large Samples to Rényi Divergences and Back Again, 2021.
+\href{https://www.econometricsociety.org/publications/econometrica/2021/01/01/blackwell-dominance-large-samples-r\%C3\%A9nyi-divergences-and-back/supp/ecta200239-sup-0001-onlineappendix.pdf}{期刊补充材料}。
+
+\bibitem{handelman}
+David Handelman.
+Deciding Eventual Positivity of Polynomials.
+\emph{Ergodic Theory and Dynamical Systems}, 6(1), 57--79, 1986.
+\href{https://doi.org/10.1017/S0143385700003291}{期刊版本}。
+
+\bibitem{ffht}
+M. U. Farooq, T. Fritz, E. Haapasalo, and M. Tomamichel.
+Matrix Majorization in Large Samples.
+\emph{IEEE Transactions on Information Theory}, 70(5), 3118--3144, 2024.
+\href{https://arxiv.org/html/2301.07353v2#S3.SS3}{预印本与推论 23}。
+\end{thebibliography}
+
+\end{document}
